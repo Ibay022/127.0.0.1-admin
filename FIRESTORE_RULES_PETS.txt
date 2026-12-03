@@ -1,5 +1,0 @@
-// Tambahkan nested match ini DI DALAM blok match /customers/{customerId},
-// setelah rule parent customers. Parent rule tidak otomatis melindungi subcollection.
-match /pets/{petId} {
-  allow read, create, update, delete: if isOwner();
-}
