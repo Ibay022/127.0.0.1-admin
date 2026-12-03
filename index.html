@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawrella Petshop - Owner Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="login-page" id="loginSection">
+    <div class="login-shell">
+      <div class="login-brand">
+        <img src="assets/logo-full.png" alt="Pawrella - Destination for your pets." class="login-logo">
+        <div class="login-brand-copy">
+          <h2>Pantau tim grooming house call dari satu tempat.</h2>
+          <ul>
+            <li>Lokasi karyawan realtime selama shift</li>
+            <li>Penugasan & status grooming langsung dari HP</li>
+            <li>Database customer dan anabul</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <img src="assets/logo-icon.png" alt="" class="login-card-logo">
+        <h1>Masuk Owner</h1>
+        <p class="login-subtitle">GPS Grooming Tracker · Pawrella Petshop</p>
+
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input type="email" id="email" required autocomplete="username" placeholder="owner@pawrella.com">
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+
+          <button type="submit" id="loginButton">Login Owner</button>
+          <p id="loginMessage" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div class="app-layout hidden" id="dashboardSection">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/logo-icon-white.png" alt="" class="brand-logo">
+        <div>
+          <strong>PAWRELLA</strong>
+          <small>Destination for your pets.</small>
+        </div>
+      </div>
+
+      <div class="nav-label">Menu Utama</div>
+
+      <nav>
+        <button class="nav-item active" data-page="dashboard">
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          Dashboard
+        </button>
+        <button class="nav-item" data-page="customers">
+          <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/><path d="M16 4a4 4 0 0 1 0 8M22 21v-1a7 7 0 0 0-4-6.3"/></svg></span>
+          Database Customer
+        </button>
+        <button class="nav-item" data-page="employees">
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+          Karyawan
+        </button>
+        <button class="nav-item" data-page="tasks">
+          <span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 12l2 2 4-4"/></svg></span>
+          Penugasan Grooming
+        </button>
+        <button class="nav-item" data-page="tracking">
+          <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          Live GPS Monitoring
+        </button>
+        <button class="nav-item" data-page="reminders">
+          <span><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
+          Reminder Customer
+        </button>
+        <button class="nav-item" data-page="activity">
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          Riwayat Aktivitas
+        </button>
+        <button class="nav-item" data-page="reports">
+          <span><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          Laporan
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="owner-profile">
+          <div class="avatar">O</div>
+          <div>
+            <strong id="sidebarOwner">Owner</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+        <button id="logoutButton" class="logout-button">
+          <svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <strong id="pageTitle">Dashboard</strong>
+          <small>Pawrella Petshop</small>
+        </div>
+        <div class="topbar-right">
+          <span class="role-badge">OWNER</span>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome">
+          <div>
+            <h1>Halo, <span id="ownerName">Owner</span> 👋</h1>
+            <p>Ini ringkasan operasional Pawrella hari ini.</p>
+          </div>
+          <div class="date-label" id="todayDate"></div>
+        </div>
+
+        <!-- HALAMAN DASHBOARD -->
+        <div id="dashboardPage">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/></svg></div>
+              <div class="stat-info">
+                <span>Total Customer</span>
+                <strong id="customerCount">...</strong>
+                <small>Database customer</small>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+              <div class="stat-info">
+                <span>Karyawan Aktif</span>
+                <strong id="employeeCount">...</strong>
+                <small>Akun aktif</small>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11h6M9 15h4"/></svg></div>
+              <div class="stat-info">
+                <span>Total Tugas</span>
+                <strong id="taskCount">...</strong>
+                <small>Seluruh penugasan</small>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+              <div class="stat-info">
+                <span>Tugas Selesai</span>
+                <strong id="completedCount">...</strong>
+                <small>Status completed</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel checkout-panel">
+              <div class="checkout-panel-heading">
+                <div>
+                  <h2>Persetujuan Absen Pulang</h2>
+                  <p>Permintaan karyawan yang masih memiliki tugas belum selesai.</p>
+                </div>
+                <span class="checkout-count" id="checkoutRequestCount">0</span>
+              </div>
+              <div id="checkoutRequests">
+                <div class="checkout-empty">Memantau permintaan absen pulang...</div>
+              </div>
+            </div>
+
+            <div class="dashboard-side">
+              <div class="panel">
+                <h2>Ringkasan Sistem</h2>
+                <p id="systemMessage">Mengambil data dari Firebase...</p>
+              </div>
+
+              <div class="panel account-panel">
+                <h2>Informasi Akun</h2>
+                <dl>
+                  <dt>Login sebagai</dt><dd id="accountEmail">-</dd>
+                  <dt>Hak akses</dt><dd>Owner</dd>
+                  <dt>Cabang</dt><dd>Pawrella Petshop</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HALAMAN CUSTOMER -->
+        <div id="customerPage" class="hidden">
+          <div class="page-heading">
+            <div>
+              <h1>Database Customer</h1>
+              <p>Kelola data pemilik dan anabul Pawrella Petshop.</p>
+            </div>
+            <button id="addCustomerButton" class="primary-button">+ Tambah Customer</button>
+          </div>
+
+          <div class="customer-toolbar">
+            <input type="search" id="customerSearch" placeholder="Cari nama customer atau nomor WhatsApp...">
+            <span id="customerTotal">0 Customer</span>
+          </div>
+
+          <div class="table-container">
+            <table class="customer-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>WhatsApp</th>
+                  <th>Alamat</th>
+                  <th>Jumlah Anabul</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="customerTableBody">
+                <tr><td colspan="6">Memuat data customer...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- FORM CUSTOMER -->
+          <div id="customerFormPanel" class="panel hidden">
+            <div class="form-heading">
+              <div>
+                <h2>Tambah Customer Baru</h2>
+                <p>Masukkan informasi pemilik dan anabul.</p>
+              </div>
+              <button id="closeCustomerForm" class="secondary-button">Tutup</button>
+            </div>
+
+            <form id="customerForm">
+              <h3>Informasi Pemilik</h3>
+              <div class="form-grid">
+                <div>
+                  <label for="customerName">Nama Customer *</label>
+                  <input id="customerName" required placeholder="Nama pemilik">
+                </div>
+                <div>
+                  <label for="customerPhone">Nomor WhatsApp *</label>
+                  <input id="customerPhone" required placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="full-width">
+                  <label for="customerAddress">Alamat *</label>
+                  <textarea id="customerAddress" required placeholder="Alamat lengkap customer"></textarea>
+                </div>
+              </div>
+
+              <div class="pet-heading">
+                <div>
+                  <h3>Data Anabul</h3>
+                  <p>Tambahkan satu atau beberapa anabul.</p>
+                </div>
+                <button type="button" id="addPetButton" class="secondary-button">+ Tambah Anabul</button>
+              </div>
+
+              <div id="petForms"></div>
+              <div id="customerFormMessage" class="form-message"></div>
+              <button type="submit" id="saveCustomerButton" class="primary-button">Simpan Customer</button>
+            </form>
+          </div>
+
+          <!-- DETAIL CUSTOMER -->
+          <div id="customerDetailPanel" class="panel hidden">
+            <div class="form-heading">
+              <div>
+                <h2>Detail Customer</h2>
+                <p>Informasi pemilik dan daftar anabul.</p>
+              </div>
+              <button id="closeCustomerDetail" class="secondary-button" type="button">Kembali</button>
+            </div>
+            <div id="customerDetailContent"></div>
+          </div>
+        </div>
+
+        <!-- HALAMAN MANAJEMEN KARYAWAN -->
+        <div id="employeesPage" class="hidden">
+          <div class="page-heading">
+            <div>
+              <h1>Manajemen Karyawan</h1>
+              <p>Kelola akun dan status karyawan Pawrella Petshop.</p>
+            </div>
+            <button id="addEmployeeButton" class="primary-button" type="button">+ Tambah Karyawan</button>
+          </div>
+
+          <div class="customer-toolbar">
+            <input type="search" id="employeeSearch" placeholder="Cari nama, email, atau WhatsApp karyawan...">
+            <span id="employeeTotal">0 Karyawan</span>
+          </div>
+
+          <div class="table-container">
+            <table class="customer-table employee-table">
+              <thead>
+                <tr>
+                  <th>Nama Karyawan</th>
+                  <th>Email Login</th>
+                  <th>WhatsApp</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody">
+                <tr><td colspan="6">Memuat data karyawan...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="employeeFormPanel" class="panel hidden">
+            <div class="form-heading">
+              <div>
+                <h2 id="employeeFormTitle">Tambah Karyawan</h2>
+                <p id="employeeFormDescription">Buat akun login untuk aplikasi karyawan.</p>
+              </div>
+              <button id="closeEmployeeForm" class="secondary-button" type="button">Tutup</button>
+            </div>
+            <form id="employeeForm">
+              <div class="form-grid">
+                <div>
+                  <label for="employeeName">Nama Karyawan *</label>
+                  <input id="employeeName" required maxlength="100" placeholder="Nama lengkap">
+                </div>
+                <div>
+                  <label for="employeePhone">Nomor WhatsApp *</label>
+                  <input id="employeePhone" required maxlength="30" placeholder="08xxxxxxxxxx">
+                </div>
+                <div>
+                  <label for="employeeEmail">Email Login *</label>
+                  <input id="employeeEmail" type="email" required maxlength="150" placeholder="nama@email.com">
+                </div>
+                <div id="employeePasswordWrap">
+                  <label for="employeePassword">Password Awal *</label>
+                  <input id="employeePassword" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter">
+                </div>
+              </div>
+              <p id="employeeFormMessage" class="form-message" role="status"></p>
+              <button id="saveEmployeeButton" class="primary-button" type="submit">Buat Akun Karyawan</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- HALAMAN PENUGASAN GROOMING -->
+        <div id="tasksPage" class="hidden">
+          <div class="page-heading">
+            <div>
+              <h1>Penugasan Grooming</h1>
+              <p>Buat jadwal kunjungan dan tugaskan kepada karyawan.</p>
+            </div>
+            <button id="addTaskButton" class="primary-button" type="button">+ Buat Penugasan</button>
+          </div>
+          <div class="customer-toolbar">
+            <input type="search" id="taskSearch" placeholder="Cari customer, anabul, atau karyawan...">
+            <span id="taskTotal">0 Tugas</span>
+          </div>
+          <div class="table-container">
+            <table class="customer-table task-table">
+              <thead><tr><th>Jadwal</th><th>Customer / Anabul</th><th>Karyawan</th><th>Alamat</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="taskTableBody"><tr><td colspan="6">Memuat penugasan...</td></tr></tbody>
+            </table>
+          </div>
+          <div id="taskFormPanel" class="panel hidden">
+            <div class="form-heading">
+              <div><h2>Buat Penugasan Grooming</h2><p>Pilih customer, anabul, karyawan, dan jadwal kunjungan.</p></div>
+              <button id="closeTaskForm" class="secondary-button" type="button">Tutup</button>
+            </div>
+            <form id="taskForm">
+              <div class="form-grid">
+                <div><label for="taskCustomer">Customer *</label><select id="taskCustomer" required><option value="">Pilih customer</option></select></div>
+                <div><label for="taskPet">Anabul *</label><select id="taskPet" required disabled><option value="">Pilih customer dahulu</option></select></div>
+                <div><label for="taskEmployee">Karyawan *</label><select id="taskEmployee" required><option value="">Pilih karyawan</option></select></div>
+                <div><label for="taskDate">Tanggal kunjungan *</label><input id="taskDate" type="date" required></div>
+                <div><label for="taskTime">Jam kunjungan *</label><input id="taskTime" type="time" required></div>
+                <div><label for="taskFee">Tarif (Rp) *</label><input id="taskFee" type="number" min="0" step="1000" required placeholder="Contoh: 150000"></div>
+                <div class="full-width"><label for="taskNotes">Catatan tambahan</label><textarea id="taskNotes" placeholder="Instruksi khusus untuk karyawan..."></textarea></div>
+              </div>
+              <p id="taskFormMessage" class="form-message" role="status"></p>
+              <button id="saveTaskButton" class="primary-button" type="submit">Simpan Penugasan</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- HALAMAN YANG BELUM DIBANGUN -->
+        <div id="otherPage" class="panel hidden">
+          <h2 id="otherPageTitle">Menu</h2>
+          <p id="otherPageDescription"></p>
+          <p class="coming-soon">Fitur ini akan kita bangun pada tahap berikutnya.</p>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- DETAIL TUGAS -->
+  <div id="taskDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="taskDetailTitle">
+    <div class="modal-card">
+      <div class="form-heading">
+        <div>
+          <h2 id="taskDetailTitle">Detail Tugas</h2>
+          <p id="taskDetailSubtitle"></p>
+        </div>
+        <button id="closeTaskDetail" class="secondary-button" type="button">Tutup</button>
+      </div>
+      <div id="taskDetailContent"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
